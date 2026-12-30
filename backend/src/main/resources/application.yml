@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: billhub
+  datasource:
+    # 默认使用嵌入式 H2 文件库，零依赖即可本地跑；切 PostgreSQL 用 --spring.profiles.active=postgres
+    url: jdbc:h2:file:./data/billhub;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+
+billhub:
+  # token 仅用于脚本 / curl 以 admin 身份访问（页面登录走用户名密码 + 会话 Cookie，见 /api/auth/*）
+  token: ${BILLHUB_TOKEN:dev-token}
+  # 首次启动（users 表为空）时创建的内置 admin 账号密码
+  admin-password: ${BILLHUB_ADMIN_PASSWORD:admin123}
+  # 登录会话有效期（天）
+  session-days: ${BILLHUB_SESSION_DAYS:30}
+  # 会话 Cookie 是否加 Secure 标记（仅在 HTTPS 部署时打开）
+  cookie-secure: ${BILLHUB_COOKIE_SECURE:false}
+
+server:
+  port: 8080

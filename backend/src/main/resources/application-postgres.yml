@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: ${BILLHUB_DATABASE_URL:jdbc:postgresql://localhost:5432/billhub}
+    username: ${BILLHUB_DB_USER:billhub}
+    password: ${BILLHUB_DB_PASSWORD:billhub}
+    driver-class-name: org.postgresql.Driver
